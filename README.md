@@ -154,3 +154,7 @@ A request places text items on a template:
 
 The full request format, template upload flow and configuration are in the
 [API reference](docs/API_REFERENCE.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
