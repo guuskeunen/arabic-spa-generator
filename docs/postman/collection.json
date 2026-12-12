@@ -1,0 +1,473 @@
+{
+  "info": {
+    "name": "Arabic SPA Generator API",
+    "description": "Auto-generated from docs/openapi.json. Includes helper upload calls for template presigned URLs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://<api-id>.execute-api.<region>.amazonaws.com/dev"
+    },
+    {
+      "key": "api_key",
+      "value": "<YOUR_API_KEY>"
+    },
+    {
+      "key": "customer_id",
+      "value": "00Dxx0000000000AAA"
+    },
+    {
+      "key": "segment_tag",
+      "value": "sales_team_a"
+    },
+    {
+      "key": "template_filename",
+      "value": "arabic_dld_template.pdf"
+    },
+    {
+      "key": "template_id",
+      "value": ""
+    },
+    {
+      "key": "template_upload_url",
+      "value": ""
+    },
+    {
+      "key": "template_content_type",
+      "value": "application/pdf"
+    },
+    {
+      "key": "template_name_renamed",
+      "value": "arabic_dld_template_v2.pdf"
+    },
+    {
+      "key": "job_id",
+      "value": ""
+    },
+    {
+      "key": "generated_file_id",
+      "value": ""
+    },
+    {
+      "key": "template_download_url",
+      "value": ""
+    },
+    {
+      "key": "template_preview_url",
+      "value": ""
+    },
+    {
+      "key": "generated_download_url",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health",
+            "description": "Simple liveness endpoint used for operational health checks."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "item": [
+        {
+          "name": "GET /templates",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/templates?customer_id={{customer_id}}&segment_tag={{segment_tag}}",
+            "description": "Lists uploaded templates for a specific customer account."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.templates && json.templates.length && json.templates[0].template_id) {",
+                  "  pm.collectionVariables.set('template_id', json.templates[0].template_id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /templates",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/templates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"00D000000000000\",\n  \"segment_tag\": \"sales_team_a\",\n  \"template_filename\": \"arabic_dld_template.docx\"\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Returns a presigned S3 POST payload to upload a template (.pdf, .docx, .html). template_filename must include extension; upload must use multipart form fields."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.template_id) pm.collectionVariables.set('template_id', json.template_id);",
+                  "if (json.upload_url) pm.collectionVariables.set('template_upload_url', json.upload_url);",
+                  "if (json.upload_headers && (json.upload_headers['Content-Type'] || json.upload_headers['content-type'])) {",
+                  "  pm.collectionVariables.set('template_content_type', json.upload_headers['Content-Type'] || json.upload_headers['content-type']);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT {{template_upload_url}} (Upload template binary to S3)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{template_content_type}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": "{{template_upload_url}}",
+            "description": "Choose a local file in Body > file before sending."
+          }
+        },
+        {
+          "name": "GET /templates/{customer_id}/{template_id}",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}",
+            "description": "Returns a presigned URL and metadata for a specific template."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.url) pm.collectionVariables.set('template_download_url', json.url);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /templates/{customer_id}/{template_id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"template_name\": \"arabic_dld_template_v2.pdf\"\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Renames the template while keeping the same UUID."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.template_id) pm.collectionVariables.set('template_id', json.template_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /templates/{customer_id}/{template_id}",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}",
+            "description": "Returns a presigned S3 POST payload to replace template content. Upload must use multipart form fields."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.upload_url) pm.collectionVariables.set('template_upload_url', json.upload_url);",
+                  "if (json.upload_headers && (json.upload_headers['Content-Type'] || json.upload_headers['content-type'])) {",
+                  "  pm.collectionVariables.set('template_content_type', json.upload_headers['Content-Type'] || json.upload_headers['content-type']);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT {{template_upload_url}} (Upload updated template binary)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "{{template_content_type}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": "{{template_upload_url}}"
+          }
+        },
+        {
+          "name": "DELETE /templates/{customer_id}/{template_id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}",
+            "description": "Deletes a template object for the provided customer and template_id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /templates/{customer_id}/{template_id}/preview",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}/preview",
+            "description": "Returns an inline-ready presigned URL and metadata for a specific template."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.preview_url) pm.collectionVariables.set('template_preview_url', json.preview_url);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /templates/{customer_id}/{template_id}/status",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/templates/{{customer_id}}/{{template_id}}/status",
+            "description": "Returns validation status for a template upload. If the template is still pending, this endpoint runs validation and promotes valid templates into active storage."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Generate SPA",
+      "item": [
+        {
+          "name": "POST /generate-spa",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/generate-spa",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": \"00Dxx0000000000AAA\",\n  \"options\": {\n    \"callback_url\": \"https://webhook.site/your-id\",\n    \"flatten\": false,\n    \"opportunity_id\": \"006xx...\",\n    \"presign_expires_in\": 86400,\n    \"strict_validation\": false\n  },\n  \"template_id\": \"1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf\",\n  \"texts\": [\n    {\n      \"content\": \"John Doe\",\n      \"language\": \"en\",\n      \"max_length\": 80,\n      \"position\": {\n        \"height\": 25,\n        \"page\": 1,\n        \"width\": 180,\n        \"x\": 108,\n        \"y\": 233\n      },\n      \"style\": {\n        \"align\": {\n          \"x\": \"center\",\n          \"y\": \"center\"\n        },\n        \"bold\": true,\n        \"color\": \"#FF0000\",\n        \"font_size\": 8,\n        \"wrap\": true\n      },\n      \"truncate_mode\": \"ellipsis\"\n    },\n    {\n      \"content\": \"جون دو\",\n      \"language\": \"ar\",\n      \"max_length\": 80,\n      \"position\": {\n        \"height\": 25,\n        \"page\": 1,\n        \"width\": 180,\n        \"x\": 300,\n        \"y\": 233\n      },\n      \"style\": {\n        \"align\": {\n          \"y\": \"center\"\n        },\n        \"font_family\": \"Amiri\",\n        \"font_size\": 9,\n        \"wrap\": true\n      },\n      \"truncate_mode\": \"ellipsis\"\n    }\n  ]\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Validates input and enqueues an async PDF generation job to SQS. segment_tag is not accepted in this request; it is inferred from the template's storage path/metadata."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.job_id) pm.collectionVariables.set('job_id', json.job_id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Generated Files",
+      "item": [
+        {
+          "name": "GET /generated",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/generated?customer_id={{customer_id}}&segment_tag={{segment_tag}}",
+            "description": "Lists generated PDF outputs for a specific customer account."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.files && json.files.length && json.files[0].file_id) {",
+                  "  pm.collectionVariables.set('generated_file_id', json.files[0].file_id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /generated/{customer_id}/{file_id}",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/generated/{{customer_id}}/{{generated_file_id}}",
+            "description": "Returns a presigned URL and metadata for a specific generated file. segment_tag is not required in this endpoint."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.url) pm.collectionVariables.set('generated_download_url', json.url);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /generated/{customer_id}/{file_id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/generated/{{customer_id}}/{{generated_file_id}}",
+            "description": "Deletes a generated output file for the provided customer and file_id. segment_tag is not required in this endpoint."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

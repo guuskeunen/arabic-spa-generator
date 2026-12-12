@@ -1,0 +1,27 @@
+FROM public.ecr.aws/lambda/python:3.12
+
+WORKDIR /var/task
+
+# Build tools for PyMuPDF (requires newer C++ standard)
+RUN dnf -y install gcc gcc-c++ make pkgconfig \
+  && ln -sf /usr/bin/gcc /usr/local/bin/cc \
+  && ln -sf /usr/bin/g++ /usr/local/bin/c++ \
+  && dnf clean all
+
+ENV CC=gcc
+ENV CXX=g++
+
+# Copy project files
+COPY pyproject.toml poetry.lock /var/task/
+COPY app /var/task/app
+COPY fonts /var/task/fonts
+COPY templates /var/task/templates
+
+# Install dependencies with pip (using poetry export)
+RUN pip install --no-cache-dir poetry \
+  && poetry self add poetry-plugin-export \
+  && poetry export --without-hashes -f requirements.txt -o /tmp/requirements.txt \
+  && pip install --no-cache-dir -r /tmp/requirements.txt \
+  && rm -rf /root/.cache/pip
+
+CMD ["app.main.handler"]

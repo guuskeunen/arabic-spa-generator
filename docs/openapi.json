@@ -1,0 +1,1957 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SPA Generator API",
+    "description": "Async PDF generation for Sales & Purchase Agreements (English/Arabic)",
+    "version": "1.2.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "description": "Simple liveness endpoint used for operational health checks.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/generate-spa": {
+      "post": {
+        "summary": "Queue SPA generation job",
+        "description": "Validates input and enqueues an async PDF generation job to SQS. segment_tag is not accepted in this request; it is inferred from the template's storage path/metadata.",
+        "operationId": "generate_spa_generate_spa_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateQueuedResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "422": {
+            "description": "Invalid request payload"
+          },
+          "500": {
+            "description": "Server configuration/runtime error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/templates": {
+      "post": {
+        "summary": "Create template upload URL",
+        "description": "Returns a presigned S3 POST payload to upload a template (.pdf, .docx, .html). template_filename must include extension; upload must use multipart form fields.",
+        "operationId": "presign_template_upload_templates_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplatePresignRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePresignResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "409": {
+            "description": "Template filename already exists for this customer"
+          },
+          "422": {
+            "description": "Invalid request payload"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      },
+      "get": {
+        "summary": "List templates for a customer",
+        "description": "Lists uploaded templates for a specific customer account.",
+        "operationId": "list_templates_templates_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "segment_tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional segment label filter",
+              "title": "Segment Tag"
+            },
+            "description": "Optional segment label filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "422": {
+            "description": "Invalid customer_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    },
+    "/templates/{customer_id}/{template_id}/status": {
+      "get": {
+        "summary": "Get template validation status",
+        "description": "Returns validation status for a template upload. If the template is still pending, this endpoint runs validation and promotes valid templates into active storage.",
+        "operationId": "get_template_status_templates__customer_id___template_id__status_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier returned on upload",
+              "title": "Template Id"
+            },
+            "description": "Template identifier returned on upload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateStatusResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Template not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or template_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    },
+    "/templates/{customer_id}/{template_id}": {
+      "get": {
+        "summary": "Get a template download URL",
+        "description": "Returns a presigned URL and metadata for a specific template.",
+        "operationId": "get_template_templates__customer_id___template_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier returned on upload",
+              "title": "Template Id"
+            },
+            "description": "Template identifier returned on upload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateGetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Template not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or template_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rename a template",
+        "description": "Renames the template while keeping the same UUID.",
+        "operationId": "rename_template_templates__customer_id___template_id__patch",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier to rename",
+              "title": "Template Id"
+            },
+            "description": "Template identifier to rename"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateRenameResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "409": {
+            "description": "Template filename already exists for this customer"
+          },
+          "422": {
+            "description": "Invalid customer_id, template_id, or template_name"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a template",
+        "description": "Deletes a template object for the provided customer and template_id.",
+        "operationId": "delete_template_templates__customer_id___template_id__delete",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier to delete",
+              "title": "Template Id"
+            },
+            "description": "Template identifier to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDeleteResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Template not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or template_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update template content",
+        "description": "Returns a presigned S3 POST payload to replace template content. Upload must use multipart form fields.",
+        "operationId": "update_template_templates__customer_id___template_id__put",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier to replace",
+              "title": "Template Id"
+            },
+            "description": "Template identifier to replace"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateUpdateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Template not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or template_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    },
+    "/templates/{customer_id}/{template_id}/preview": {
+      "get": {
+        "summary": "Get a template preview URL",
+        "description": "Returns an inline-ready presigned URL and metadata for a specific template.",
+        "operationId": "get_template_preview_templates__customer_id___template_id__preview_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Template identifier returned on upload",
+              "title": "Template Id"
+            },
+            "description": "Template identifier returned on upload"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePreviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Template not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or template_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    },
+    "/generated": {
+      "get": {
+        "summary": "List generated files for a customer",
+        "description": "Lists generated PDF outputs for a specific customer account.",
+        "operationId": "list_generated_files_generated_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "segment_tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional segment label filter",
+              "title": "Segment Tag"
+            },
+            "description": "Optional segment label filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "422": {
+            "description": "Invalid customer_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    },
+    "/generated/{customer_id}/{file_id}": {
+      "get": {
+        "summary": "Get a generated file download URL",
+        "description": "Returns a presigned URL and metadata for a specific generated file. segment_tag is not required in this endpoint.",
+        "operationId": "get_generated_file_generated__customer_id___file_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Generated file identifier",
+              "title": "File Id"
+            },
+            "description": "Generated file identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedGetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Generated file not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or file_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a generated file",
+        "description": "Deletes a generated output file for the provided customer and file_id. segment_tag is not required in this endpoint.",
+        "operationId": "delete_generated_file_generated__customer_id___file_id__delete",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 18,
+              "description": "Salesforce account ID (15 or 18 chars)",
+              "title": "Customer Id"
+            },
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320,
+              "description": "Generated file identifier",
+              "title": "File Id"
+            },
+            "description": "Generated file identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedDeleteResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key"
+          },
+          "403": {
+            "description": "API key not authorized for env/path/customer"
+          },
+          "404": {
+            "description": "Generated file not found for customer"
+          },
+          "422": {
+            "description": "Invalid customer_id or file_id"
+          },
+          "500": {
+            "description": "S3 configuration/runtime error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Align": {
+        "properties": {
+          "x": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X",
+            "description": "Horizontal alignment inside the text box"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "middle",
+                  "center",
+                  "bottom"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y",
+            "description": "Vertical alignment inside the text box"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Align"
+      },
+      "GenerateQueuedResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "queued"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id",
+            "description": "Queued job identifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "job_id"
+        ],
+        "title": "GenerateQueuedResponse",
+        "examples": [
+          {
+            "job_id": "9497c4f9-8634-42a4-8a2a-ec6ffb1d8e33",
+            "status": "queued"
+          }
+        ]
+      },
+      "GenerateRequest": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "maxLength": 18,
+            "minLength": 15,
+            "title": "Customer Id",
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          "template_id": {
+            "type": "string",
+            "maxLength": 320,
+            "minLength": 1,
+            "title": "Template Id",
+            "description": "Template identifier; generation currently supports .pdf only"
+          },
+          "texts": {
+            "items": {
+              "$ref": "#/components/schemas/TextItem"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Texts",
+            "description": "List of text elements to render"
+          },
+          "options": {
+            "$ref": "#/components/schemas/Options",
+            "description": "Request options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "customer_id",
+          "template_id",
+          "texts"
+        ],
+        "title": "GenerateRequest",
+        "examples": [
+          {
+            "customer_id": "00Dxx0000000000AAA",
+            "options": {
+              "callback_url": "https://webhook.site/your-id",
+              "flatten": false,
+              "opportunity_id": "006xx...",
+              "presign_expires_in": 86400,
+              "strict_validation": false
+            },
+            "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf",
+            "texts": [
+              {
+                "content": "John Doe",
+                "language": "en",
+                "max_length": 80,
+                "position": {
+                  "height": 25,
+                  "page": 1,
+                  "width": 180,
+                  "x": 108,
+                  "y": 233
+                },
+                "style": {
+                  "align": {
+                    "x": "center",
+                    "y": "center"
+                  },
+                  "bold": true,
+                  "color": "#FF0000",
+                  "font_size": 8,
+                  "wrap": true
+                },
+                "truncate_mode": "ellipsis"
+              },
+              {
+                "content": "\u062c\u0648\u0646 \u062f\u0648",
+                "language": "ar",
+                "max_length": 80,
+                "position": {
+                  "height": 25,
+                  "page": 1,
+                  "width": 180,
+                  "x": 300,
+                  "y": 233
+                },
+                "style": {
+                  "align": {
+                    "y": "center"
+                  },
+                  "font_family": "Amiri",
+                  "font_size": 9,
+                  "wrap": true
+                },
+                "truncate_mode": "ellipsis"
+              }
+            ]
+          }
+        ]
+      },
+      "GeneratedDeleteResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GeneratedDeleteResponse",
+        "examples": [
+          {
+            "status": "ok"
+          }
+        ]
+      },
+      "GeneratedFileListItem": {
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "title": "File Id",
+            "description": "Generated file identifier (S3 object basename)"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label inherited from template"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At",
+            "description": "Generation timestamp (S3 LastModified)"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes",
+            "description": "File size in bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_id",
+          "generated_at",
+          "size_bytes"
+        ],
+        "title": "GeneratedFileListItem"
+      },
+      "GeneratedGetResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Presigned URL for the generated file"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label inherited from template"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At",
+            "description": "Generation timestamp (S3 LastModified)"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "File size in bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GeneratedGetResponse",
+        "examples": [
+          {
+            "generated_at": "2026-03-24T16:27:40+00:00",
+            "segment_tag": "sales_team_a",
+            "size_bytes": 4264817,
+            "status": "ok",
+            "url": "https://s3.<region>.amazonaws.com/<bucket>/<s3_key_prefix>/generated/<customer_id>/<file_id>?X-Amz-..."
+          }
+        ]
+      },
+      "GeneratedListResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | empty | failed"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/GeneratedFileListItem"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GeneratedListResponse",
+        "examples": [
+          {
+            "files": [
+              {
+                "file_id": "9497c4f9-8634-42a4-8a2a-ec6ffb1d8e33.pdf",
+                "generated_at": "2026-03-24T16:27:40+00:00",
+                "segment_tag": "sales_team_a",
+                "size_bytes": 4264817
+              }
+            ],
+            "status": "ok"
+          },
+          {
+            "files": [],
+            "status": "empty"
+          }
+        ]
+      },
+      "Options": {
+        "properties": {
+          "flatten": {
+            "type": "boolean",
+            "title": "Flatten",
+            "description": "Flatten PDF content after rendering",
+            "default": false
+          },
+          "callback_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Callback Url",
+            "description": "Webhook callback URL for async results"
+          },
+          "opportunity_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opportunity Id",
+            "description": "External tracking ID"
+          },
+          "strict_validation": {
+            "type": "boolean",
+            "title": "Strict Validation",
+            "description": "Raise errors instead of warnings when validating",
+            "default": false
+          },
+          "presign_expires_in": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 604800.0,
+                "exclusiveMinimum": 0.0,
+                "description": "Presigned URL expiration in seconds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Presign Expires In"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Options"
+      },
+      "Position": {
+        "properties": {
+          "page": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page number"
+          },
+          "x": {
+            "type": "integer",
+            "maximum": 20000.0,
+            "minimum": 0.0,
+            "title": "X",
+            "description": "Left X coordinate (top-left origin)"
+          },
+          "y": {
+            "type": "integer",
+            "maximum": 20000.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "description": "Top Y coordinate (top-left origin)"
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 20000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Width",
+            "description": "Text box width"
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 20000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Height",
+            "description": "Text box height"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "page",
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "title": "Position"
+      },
+      "Style": {
+        "properties": {
+          "font_family": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Font Family",
+            "description": "Font family name"
+          },
+          "font_size": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0,
+                "description": "Font size in points"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Font Size"
+          },
+          "bold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bold",
+            "description": "Bold text"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "description": "Hex color in #RRGGBB format"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "align": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Align"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Horizontal/vertical alignment"
+          },
+          "wrap": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wrap",
+            "description": "Enable word-wrapping"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Style"
+      },
+      "TemplateDeleteResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateDeleteResponse",
+        "examples": [
+          {
+            "status": "ok"
+          }
+        ]
+      },
+      "TemplateGetResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "Presigned URL for the template"
+          },
+          "template_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Name",
+            "description": "Original template filename"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label"
+          },
+          "uploaded_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded At",
+            "description": "Upload timestamp (S3 LastModified)"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "Template size in bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateGetResponse",
+        "examples": [
+          {
+            "segment_tag": "sales_team_a",
+            "size_bytes": 421376,
+            "status": "ok",
+            "template_name": "arabic_dld_template.pdf",
+            "uploaded_at": "2026-02-22T10:12:34.567000+00:00",
+            "url": "https://s3.<region>.amazonaws.com/<bucket>/<s3_key_prefix>/templates/<customer_id>/<template_id>?X-Amz-..."
+          }
+        ]
+      },
+      "TemplateListItem": {
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "title": "Template Id",
+            "description": "Stored template identifier"
+          },
+          "template_name": {
+            "type": "string",
+            "title": "Template Name",
+            "description": "Original template filename"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "title": "Uploaded At",
+            "description": "Upload timestamp (S3 LastModified)"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes",
+            "description": "Template size in bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "template_id",
+          "template_name",
+          "uploaded_at",
+          "size_bytes"
+        ],
+        "title": "TemplateListItem"
+      },
+      "TemplateListResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | empty | failed"
+          },
+          "templates": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateListItem"
+            },
+            "type": "array",
+            "title": "Templates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateListResponse",
+        "examples": [
+          {
+            "status": "ok",
+            "templates": [
+              {
+                "segment_tag": "sales_team_a",
+                "size_bytes": 421376,
+                "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf",
+                "template_name": "arabic_dld_template.pdf",
+                "uploaded_at": "2026-02-22T10:12:34.567000+00:00"
+              }
+            ]
+          },
+          {
+            "status": "empty",
+            "templates": []
+          }
+        ]
+      },
+      "TemplatePresignRequest": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "maxLength": 18,
+            "minLength": 15,
+            "title": "Customer Id",
+            "description": "Salesforce account ID (15 or 18 chars)"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label within a customer account; letters, digits, '.', '_', '-' (max 64)"
+          },
+          "template_filename": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Template Filename",
+            "description": "Original template filename including extension (used for uniqueness); supported extensions: .pdf, .docx, .html"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "customer_id",
+          "template_filename"
+        ],
+        "title": "TemplatePresignRequest",
+        "examples": [
+          {
+            "customer_id": "00D000000000000",
+            "segment_tag": "sales_team_a",
+            "template_filename": "arabic_dld_template.docx"
+          }
+        ]
+      },
+      "TemplatePresignResponse": {
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "title": "Template Id",
+            "description": "Stored template identifier"
+          },
+          "upload_url": {
+            "type": "string",
+            "title": "Upload Url",
+            "description": "Presigned S3 POST URL for pending template upload"
+          },
+          "upload_fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Upload Fields",
+            "description": "Multipart form fields to send exactly as returned when uploading to S3"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "description": "Upload URL expiry in seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "template_id",
+          "upload_url",
+          "upload_fields",
+          "expires_in"
+        ],
+        "title": "TemplatePresignResponse",
+        "examples": [
+          {
+            "expires_in": 900,
+            "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf",
+            "upload_fields": {
+              "Content-Type": "application/pdf",
+              "key": "<s3_key_prefix>/templates-pending/<customer_id>/<template_id>",
+              "x-amz-algorithm": "AWS4-HMAC-SHA256"
+            },
+            "upload_url": "https://<bucket>.s3.<region>.amazonaws.com"
+          }
+        ]
+      },
+      "TemplatePreviewResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "preview_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Url",
+            "description": "Presigned URL for inline template preview"
+          },
+          "expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In",
+            "description": "Preview URL expiry in seconds"
+          },
+          "template_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Name",
+            "description": "Original template filename"
+          },
+          "segment_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Tag",
+            "description": "Optional segment label"
+          },
+          "uploaded_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded At",
+            "description": "Upload timestamp (S3 LastModified)"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "Template size in bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplatePreviewResponse",
+        "examples": [
+          {
+            "expires_in": 900,
+            "preview_url": "https://s3.<region>.amazonaws.com/<bucket>/<s3_key_prefix>/templates/<customer_id>/<template_id>?response-content-type=application%2Fpdf&response-content-disposition=inline%3B%20filename%3D%22arabic_dld_template.pdf%22&X-Amz-...",
+            "segment_tag": "sales_team_a",
+            "size_bytes": 421376,
+            "status": "ok",
+            "template_name": "arabic_dld_template.pdf",
+            "uploaded_at": "2026-02-22T10:12:34.567000+00:00"
+          }
+        ]
+      },
+      "TemplateRenameRequest": {
+        "properties": {
+          "template_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Template Name",
+            "description": "New template filename"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "template_name"
+        ],
+        "title": "TemplateRenameRequest",
+        "examples": [
+          {
+            "template_name": "arabic_dld_template_v2.pdf"
+          }
+        ]
+      },
+      "TemplateRenameResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id",
+            "description": "Updated template identifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateRenameResponse",
+        "examples": [
+          {
+            "status": "ok",
+            "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template_v2.pdf"
+          }
+        ]
+      },
+      "TemplateStatusResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id",
+            "description": "Template identifier"
+          },
+          "validation_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Status",
+            "description": "pending | accepted | rejected"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code",
+            "description": "Validation failure reason for rejected templates: file_too_large | pdf_magic_mismatch | docx_magic_mismatch | html_binary_content | html_signature_missing | unsupported_extension | validation_failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateStatusResponse",
+        "examples": [
+          {
+            "status": "ok",
+            "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf",
+            "validation_status": "accepted"
+          },
+          {
+            "reason_code": "pdf_magic_mismatch",
+            "status": "ok",
+            "template_id": "1ca3d285-da21-4a86-9785-e0a8b32787d5_arabic_dld_template.pdf",
+            "validation_status": "rejected"
+          }
+        ]
+      },
+      "TemplateUpdateResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "ok | failed"
+          },
+          "upload_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload Url",
+            "description": "Presigned S3 POST URL for pending template upload"
+          },
+          "upload_fields": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upload Fields",
+            "description": "Multipart form fields to send exactly as returned when uploading to S3"
+          },
+          "expires_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In",
+            "description": "Upload URL expiry in seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "TemplateUpdateResponse",
+        "examples": [
+          {
+            "expires_in": 900,
+            "status": "ok",
+            "upload_fields": {
+              "Content-Type": "application/pdf",
+              "key": "<s3_key_prefix>/templates-pending/<customer_id>/<template_id>",
+              "x-amz-algorithm": "AWS4-HMAC-SHA256"
+            },
+            "upload_url": "https://<bucket>.s3.<region>.amazonaws.com"
+          }
+        ]
+      },
+      "TextItem": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Content",
+            "description": "Text content to render"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 2,
+            "title": "Language",
+            "description": "Language code, e.g. en or ar",
+            "default": "en"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position",
+            "description": "Position and box size"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Style"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Text styling options"
+          },
+          "max_length": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5000.0,
+                "exclusiveMinimum": 0.0,
+                "description": "Max character length before truncation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Length"
+          },
+          "truncate_mode": {
+            "type": "string",
+            "enum": [
+              "ellipsis",
+              "cut"
+            ],
+            "title": "Truncate Mode",
+            "description": "Truncation mode when text exceeds max_length",
+            "default": "ellipsis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "content",
+          "position"
+        ],
+        "title": "TextItem"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "API key required. Environment-bound policy applies: keys with env=dev only work on /dev stage, env=staging only work on /staging stage, and keys with env=prod only work on /prod stage.",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  }
+}

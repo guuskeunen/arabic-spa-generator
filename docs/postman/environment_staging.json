@@ -1,0 +1,93 @@
+{
+  "id": "f749920e-0bc0-4f0d-81fc-1c59656db2a3",
+  "name": "Arabic SPA Generator - Staging",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://<api-id>.execute-api.<region>.amazonaws.com/staging",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_key",
+      "value": "<STAGING_API_KEY>",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "customer_id",
+      "value": "00Dxx0000000000AAA",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "segment_tag",
+      "value": "sales_team_a",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_filename",
+      "value": "arabic_dld_template.pdf",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_upload_url",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_content_type",
+      "value": "application/pdf",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_name_renamed",
+      "value": "arabic_dld_template_v2.pdf",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "job_id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "generated_file_id",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_download_url",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "template_preview_url",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "generated_download_url",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-04-17T00:00:00.000Z",
+  "_postman_exported_using": "scripts/export_postman.sh"
+}

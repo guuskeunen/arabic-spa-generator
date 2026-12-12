@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Real Estate Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#222;font-size:15px;line-height:1.6;}
+
+header{
+  padding:16px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #eee;
+}
+.logo{font-size:1.1rem;font-weight:700;color:#222;letter-spacing:0.5px;}
+.logo span{color:#2563EB;}
+nav a{text-decoration:none;color:#555;margin-left:24px;font-size:0.85rem;}
+nav a:hover{color:#2563EB;}
+
+.hero{
+  background:#F8FAFF;
+  border-bottom:1px solid #E5EAF0;
+  padding:60px 40px;
+  text-align:center;
+}
+.hero h1{font-size:2.4rem;font-weight:700;color:#111;margin-bottom:8px;}
+.hero p{color:#666;font-size:1rem;margin-bottom:32px;}
+
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.stat{
+  background:#fff;border:1px solid #E5EAF0;border-radius:8px;
+  padding:18px 28px;text-align:center;min-width:130px;
+}
+.stat-val{font-size:1.4rem;font-weight:700;color:#2563EB;display:block;}
+.stat-lbl{font-size:0.75rem;color:#888;margin-top:4px;display:block;}
+
+.container{max-width:880px;margin:0 auto;padding:40px 24px;}
+
+.section{margin-bottom:36px;}
+.section-title{
+  font-size:1rem;font-weight:600;color:#2563EB;
+  text-transform:uppercase;letter-spacing:1px;
+  padding-bottom:8px;border-bottom:2px solid #E5EAF0;
+  margin-bottom:20px;
+}
+
+p{color:#444;margin-bottom:12px;}
+
+table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+table th{
+  background:#F1F5FF;color:#333;font-weight:600;
+  padding:10px 14px;text-align:left;
+  border-bottom:2px solid #D0DCFF;
+}
+table td{padding:10px 14px;border-bottom:1px solid #F0F0F0;color:#444;}
+table tbody tr:hover{background:#FAFBFF;}
+table tfoot td{background:#2563EB;color:#fff;font-weight:600;padding:11px 14px;}
+
+.detail-table td:first-child{font-weight:500;color:#222;width:40%;background:#FAFBFF;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.grid-item{
+  background:#FAFBFF;border:1px solid #EEF2FF;
+  border-radius:6px;padding:12px 16px;
+  font-size:0.88rem;color:#444;
+  display:flex;align-items:center;gap:10px;
+}
+.grid-item span{font-size:1rem;}
+
+.list{list-style:none;}
+.list li{
+  padding:10px 0 10px 20px;position:relative;
+  border-bottom:1px solid #F5F5F5;color:#444;font-size:0.93rem;
+}
+.list li:last-child{border-bottom:none;}
+.list li::before{content:"→";position:absolute;left:0;color:#2563EB;}
+
+.sig-row{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px;}
+.sig-box{flex:1;min-width:180px;}
+.sig-box label{font-size:0.75rem;color:#888;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.sig-line{border-bottom:1.5px solid #CCC;height:36px;}
+
+.disclaimer{
+  font-size:0.78rem;color:#999;font-style:italic;
+  padding:16px;background:#FAFAFA;border-radius:6px;
+  border:1px solid #EEE;margin-top:20px;line-height:1.7;
+}
+
+footer{
+  border-top:1px solid #EEE;
+  text-align:center;padding:20px;
+  color:#999;font-size:0.8rem;margin-top:40px;
+}
+
+@media(max-width:600px){
+  .hero h1{font-size:1.7rem;}
+  header{flex-direction:column;gap:12px;text-align:center;}
+  nav a{margin:0 10px;}
+}
+@media print{header,footer{display:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Prestige <span>Realty</span> Group</div>
+  <nav>
+    <a href="#property">Property</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#financials">Financials</a>
+    <a href="#why">Why Invest</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Property Investment Proposal</h1>
+  <p>Prestige Green Valley — Unit 4B, Sector 62, Noida</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-val">₹1.85 Cr</span><span class="stat-lbl">Listed Price</span></div>
+    <div class="stat"><span class="stat-val">2,400 sq ft</span><span class="stat-lbl">Super Built-up</span></div>
+    <div class="stat"><span class="stat-val">12% p.a.</span><span class="stat-lbl">Expected ROI</span></div>
+    <div class="stat"><span class="stat-val">Ready</span><span class="stat-lbl">Possession</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section" id="summary">
+    <div class="section-title">Executive Summary</div>
+    <p>This proposal presents a premium 3 BHK residential unit in one of Noida's most sought-after gated communities. With excellent metro connectivity, top-tier amenities, and a proven appreciation track record of <strong>18% CAGR</strong> over 5 years, this property is ideal for both end-use and investment. The unit is RERA-registered, clear title, and ready for immediate possession.</p>
+  </div>
+
+  <div class="section" id="property">
+    <div class="section-title">Property Details</div>
+    <table class="detail-table">
+      <tr><td>Property Name</td><td>Prestige Green Valley — Unit 4B</td></tr>
+      <tr><td>Location</td><td>Sector 62, Noida, Uttar Pradesh</td></tr>
+      <tr><td>Configuration</td><td>3 BHK + Study Room</td></tr>
+      <tr><td>Super Built-up Area</td><td>2,400 sq ft</td></tr>
+      <tr><td>Carpet Area</td><td>1,820 sq ft</td></tr>
+      <tr><td>Floor</td><td>7th Floor (of 20)</td></tr>
+      <tr><td>Facing</td><td>East — Vastu Compliant</td></tr>
+      <tr><td>Parking</td><td>2 Covered Slots</td></tr>
+      <tr><td>Possession</td><td>Ready to Move</td></tr>
+      <tr><td>RERA Number</td><td>UPRERAPRJ12345 (Verified)</td></tr>
+      <tr><td>Nearest Metro</td><td>Sector 62 Station — 450 m</td></tr>
+    </table>
+  </div>
+
+  <div class="section" id="amenities">
+    <div class="section-title">Amenities</div>
+    <div class="grid">
+      <div class="grid-item"><span>🏊</span> Swimming Pool + Jacuzzi</div>
+      <div class="grid-item"><span>🏋️</span> Gymnasium & Spa</div>
+      <div class="grid-item"><span>🎪</span> Clubhouse — Banquet Hall</div>
+      <div class="grid-item"><span>🔒</span> 24/7 Security + CCTV</div>
+      <div class="grid-item"><span>🌿</span> Landscaped Gardens</div>
+      <div class="grid-item"><span>🎮</span> Indoor Games & Library</div>
+      <div class="grid-item"><span>⚡</span> Full Power Backup</div>
+      <div class="grid-item"><span>🚗</span> EV Charging Points</div>
+      <div class="grid-item"><span>👶</span> Children's Play Area</div>
+      <div class="grid-item"><span>🛒</span> Mini-Mart & ATM</div>
+    </div>
+  </div>
+
+  <div class="section" id="financials">
+    <div class="section-title">Financial Summary</div>
+    <table>
+      <thead><tr><th>Cost Component</th><th>Amount</th><th>Remarks</th></tr></thead>
+      <tbody>
+        <tr><td>Base Price (₹7,708 × 2,400 sq ft)</td><td>₹1,85,00,000</td><td>Negotiable</td></tr>
+        <tr><td>GST @ 5%</td><td>₹9,25,000</td><td>As applicable</td></tr>
+        <tr><td>Registration & Stamp Duty</td><td>₹5,55,000</td><td>~3%</td></tr>
+        <tr><td>Interior Package (Optional)</td><td>₹8,00,000</td><td>Modular</td></tr>
+        <tr><td>Legal & Documentation</td><td>₹50,000</td><td>One-time</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total Investment</td><td>₹2,08,30,000</td><td>All Inclusive</td></tr></tfoot>
+    </table>
+
+    <br/>
+    <table>
+      <thead><tr><th>Rental Scenario</th><th>Monthly Rental</th><th>Annual Yield</th></tr></thead>
+      <tbody>
+        <tr><td>Conservative</td><td>₹32,000</td><td>~2.1%</td></tr>
+        <tr><td>Moderate</td><td>₹38,000</td><td>~2.5%</td></tr>
+        <tr><td>Optimistic</td><td>₹44,000</td><td>~2.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="why">
+    <div class="section-title">Why Invest Here?</div>
+    <ul class="list">
+      <li>Metro station within <strong>450 meters</strong> — Blue Line & Aqua Line interchange</li>
+      <li>Major IT hubs in Sector 58, 63, 68 — 80,000+ tech professionals within 2 km</li>
+      <li>Top schools nearby: DPS, Ryan International, Amity — within 3 km</li>
+      <li><strong>18% CAGR</strong> appreciation over last 5 years in this micro-market</li>
+      <li>Jewar Airport & FNG Expressway expected to add 15–20% to valuations</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Authorization</div>
+    <p>By signing below, both parties confirm their intent to proceed subject to due diligence and formal agreement.</p>
+    <div class="sig-row">
+      <div class="sig-box"><label>Client Name</label><div class="sig-line"></div></div>
+      <div class="sig-box"><label>Client Signature</label><div class="sig-line"></div></div>
+      <div class="sig-box"><label>Sales Agent</label><div class="sig-line"></div></div>
+      <div class="sig-box"><label>Date</label><div class="sig-line"></div></div>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: All prices are indicative and subject to change. This document does not constitute a legal offer. Prestige Realty Group is a RERA-registered channel partner. Buyers are advised to conduct independent due diligence before any financial commitment.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Prestige Realty Group &nbsp;|&nbsp; prestige@realty.in &nbsp;|&nbsp; +91 98765 43210 &nbsp;|&nbsp; © 2025
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "arabic-spa-generator"
+version = "0.1.0"
+description = "Arabic SPA template generator for UAE real estate (DLD-compliant bilingual PDFs)"
+authors = ["Guus <guuskeunen@hotmail.com>"]
+readme = "README.md"
+package-mode = false                                                                             # Prevents "No file/folder found" error
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+fastapi = ">=0.128.0,<0.129.0"
+uvicorn = { extras = ["standard"], version = ">=0.40.0,<0.41.0" }
+mangum = ">=0.20.0,<0.21.0"
+pymupdf = "^1.26.7"
+arabic-reshaper = "^3.0.0"
+python-bidi = "^0.6.7"
+boto3 = "^1.34.0"
+awscrt = "^0.31.1"
+
+[tool.poetry.scripts]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,29 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+poetry.lock  # Optional: If you want to commit it for reproducibility, remove this line
+
+# Docker
+*.dockerignore
+
+# Environment
+.env
+*.env
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+
+# AWS-specific (if you add secrets)
+*.pem
+*.key
+
+# PDF output
+output.pdf
+.vscode/
+examples/test.http

@@ -1,0 +1,69 @@
+{
+  "customer_id": "00D000000000000EAA",
+  "template_id": "<template_id>",
+  "texts": [
+    {
+      "content": "New",
+      "language": "en",
+      "position": { "page": 1, "x": 108, "y": 233, "width": 80, "height": 22 },
+      "style": { "font_size": 8, "align": { "y": "center" }, "color": "#FF0000" },
+      "max_length": 40,
+      "truncate_mode": "ellipsis"
+    },
+    {
+      "content": "جديد",
+      "language": "ar",
+      "position": { "page": 1, "x": 188, "y": 233, "width": 80, "height": 22 },
+      "style": { "font_family": "Amiri", "font_size": 9, "align": { "y": "center" } },
+      "max_length": 40
+    },
+    {
+      "content": "AED 6,000,000",
+      "language": "en",
+      "position": { "page": 1, "x": 375, "y": 555, "width": 150, "height": 22 },
+      "style": { "font_size": 8, "align": { "x": "center", "y": "center" } },
+      "max_length": 100
+    },
+    {
+      "content": "Layla Nasser Al Mansouri With A Long Name",
+      "language": "en",
+      "position": { "page": 2, "x": 108, "y": 202, "width": 180, "height": 25 },
+      "style": { "font_size": 8, "align": { "y": "center" } },
+      "max_length": 80
+    },
+    {
+      "content": "ليلى ناصر المنصوري",
+      "language": "ar",
+      "position": { "page": 2, "x": 295, "y": 202, "width": 220, "height": 25 },
+      "style": { "font_family": "Amiri", "font_size": 9, "align": { "y": "center" } },
+      "max_length": 80
+    },
+    {
+      "content": "1234567890",
+      "language": "en",
+      "position": { "page": 2, "x": 112, "y": 455, "width": 100, "height": 25 },
+      "style": { "font_size": 8, "align": { "x": "center", "y": "center" } },
+      "max_length": 20
+    },
+    {
+      "content": "Apartment 402, Al Yasmin Tower, Dubai, UAE",
+      "language": "en",
+      "position": { "page": 2, "x": 80, "y": 582, "width": 230, "height": 25 },
+      "style": { "font_size": 8, "align": { "x": "center", "y": "center" } },
+      "max_length": 70
+    },
+    {
+      "content": "الشقة ٤٠٢، برج الياسمين، دبي، الإمارات العربية المتحدة",
+      "language": "ar",
+      "position": { "page": 2, "x": 315, "y": 582, "width": 230, "height": 25 },
+      "style": { "font_family": "Amiri", "font_size": 9, "align": { "x": "center", "y": "center" } },
+      "max_length": 70
+    }
+  ],
+  "options": {
+    "flatten": false,
+    "callback_url": "<replaced from CALLBACK_URL>",
+    "opportunity_id": "006000000000000AAA",
+    "presign_expires_in": 86400
+  }
+}

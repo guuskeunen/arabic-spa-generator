@@ -1,0 +1,84 @@
+# Example API calls. Values come from your shell environment, never from this file.
+#
+#   cp examples/example.env examples/frankfurt.env    # fill in; *.env is gitignored
+#   set -a; source examples/frankfurt.env; set +a
+#
+# Then paste the commands below. <template_id> and <file_id> come from earlier responses.
+
+# health check
+curl -X GET "$API/health" \
+  -H "x-api-key: $API_KEY"
+
+# upload template: all three steps in one go
+FILE="templates/realestate_simple.html" FILENAME="realestate_simple.html" \
+bash scripts/upload_template.sh
+
+# upload template (1/3: presign POST)
+curl -X POST "$API/templates" \
+  -H "x-api-key: $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"customer_id\": \"$CUSTOMER_ID\", \"segment_tag\": \"$SEGMENT_TAG\", \"template_filename\": \"template.pdf\"}"
+
+# upload template (2/3: POST multipart to S3)
+# Replace values below with upload_url/upload_fields from the previous response.
+curl -X POST "<upload_url>" \
+  -F "key=<upload_fields.key>" \
+  -F "policy=<upload_fields.policy>" \
+  -F "x-amz-algorithm=<upload_fields.x-amz-algorithm>" \
+  -F "x-amz-credential=<upload_fields.x-amz-credential>" \
+  -F "x-amz-date=<upload_fields.x-amz-date>" \
+  -F "x-amz-signature=<upload_fields.x-amz-signature>" \
+  -F "x-amz-security-token=<upload_fields.x-amz-security-token>" \
+  -F "Content-Type=<upload_fields.Content-Type>" \
+  -F "x-amz-meta-segment-tag=<upload_fields.x-amz-meta-segment-tag>" \
+  -F "file=@templates/template.pdf;type=application/pdf"
+
+# upload template (3/3: check status until accepted/rejected)
+curl -X GET "$API/templates/$CUSTOMER_ID/<template_id>/status" \
+  -H "x-api-key: $API_KEY"
+
+# list templates
+curl -X GET "$API/templates?customer_id=$CUSTOMER_ID&segment_tag=$SEGMENT_TAG" \
+  -H "x-api-key: $API_KEY"
+
+# get template presigned url
+curl -X GET "$API/templates/$CUSTOMER_ID/<template_id>" \
+  -H "x-api-key: $API_KEY"
+
+# get template preview url (iframe-friendly)
+curl -X GET "$API/templates/$CUSTOMER_ID/<template_id>/preview" \
+  -H "x-api-key: $API_KEY"
+
+# rename template
+curl -X PATCH "$API/templates/$CUSTOMER_ID/<template_id>" \
+  -H "x-api-key: $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"template_name": "sample-spa"}'
+
+# update template (1/3: presign PUT, then steps 2 and 3 as for upload)
+curl -X PUT "$API/templates/$CUSTOMER_ID/<template_id>" \
+  -H "x-api-key: $API_KEY"
+
+# delete template
+curl -X DELETE "$API/templates/$CUSTOMER_ID/<template_id>" \
+  -H "x-api-key: $API_KEY"
+
+# generate spa (set template_id in generate_request.json first)
+jq --arg cb "$CALLBACK_URL" --arg cid "$CUSTOMER_ID" \
+  '.options.callback_url = $cb | .customer_id = $cid' examples/generate_request.json |
+curl -X POST "$API/generate-spa" \
+  -H "x-api-key: $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @-
+
+# list generated files
+curl -X GET "$API/generated?customer_id=$CUSTOMER_ID&segment_tag=$SEGMENT_TAG" \
+  -H "x-api-key: $API_KEY"
+
+# get generated file
+curl -X GET "$API/generated/$CUSTOMER_ID/<file_id>.pdf" \
+  -H "x-api-key: $API_KEY"
+
+# delete generated file
+curl -X DELETE "$API/generated/$CUSTOMER_ID/<file_id>.pdf" \
+  -H "x-api-key: $API_KEY"
