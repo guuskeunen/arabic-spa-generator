@@ -22,6 +22,8 @@ SOFTWARE.
 
 ---
 
-The fonts in fonts/ are not covered by the MIT license above. Amiri and
-Liberation Sans are licensed under the SIL Open Font License 1.1; see
-fonts/OFL.txt and fonts/License.txt.
+The fonts in fonts/ are not covered by the MIT license above:
+
+- Amiri: SIL Open Font License 1.1, see fonts/OFL.txt.
+- Liberation Sans 1.05: GNU GPL v2 with a font embedding exception (Red Hat),
+  see fonts/License.txt.
