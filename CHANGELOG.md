@@ -15,6 +15,8 @@ Versioning.
 agreement and fills it with and without Arabic shaping.
 - Example PDFs in `examples/pdfs/`: template, request, filled and unshaped
 result.
+- README visuals: hero banner, filling animation and before/after comparison,
+built by `scripts/make_readme_media.py`.
 - `examples/requests.http` reads the API URL, key and customer from a local
 `examples/*.env` file instead of hardcoded values.
 - Multi-tenant isolation. Customer X cannot access generated data or templates
