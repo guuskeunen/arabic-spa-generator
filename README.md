@@ -31,7 +31,8 @@ One API call fills an agency's own agreement template with the deal data and ret
 download link to the finished PDF.
 
 <p align="center">
-  <img src="docs/assets/agreement-after.png" alt="A filled bilingual Sales & Purchase Agreement with English values on the left and Arabic values on the right" width="60%">
+  <img src="docs/assets/spa-after-p1.png" alt="Page 1 of a filled bilingual Sales & Purchase Agreement: parties, property and price, English on the left and Arabic on the right" width="49%">
+  <img src="docs/assets/spa-after-p2.png" alt="Page 2: payment plan table, terms in English and Arabic, and signature blocks with names in both languages" width="49%">
 </p>
 
 - **Your template, untouched.** Upload the PDF your legal team already approved. Values are
@@ -46,8 +47,27 @@ download link to the finished PDF.
 - **Multi-tenant.** Every customer org has its own templates, generated files and API keys,
   scoped per environment and per endpoint.
 
-[Sample agreement (PDF)](docs/assets/sample-agreement.pdf). All names, the property and the
-agreement in these examples are fictional.
+## Example PDFs
+
+A two-page agreement (parties, property, price, payment plan, terms and signatures),
+filled through the same code the API runs:
+
+| File | What it is |
+| --- | --- |
+| [sample-spa-template.pdf](examples/pdfs/sample-spa-template.pdf) | The blank bilingual template, as an agency would upload it |
+| [sample-spa-request.json](examples/pdfs/sample-spa-request.json) | The `POST /generate-spa` body that fills it: 44 text fields |
+| [sample-spa-filled.pdf](examples/pdfs/sample-spa-filled.pdf) | The result |
+| [sample-spa-unshaped.pdf](examples/pdfs/sample-spa-unshaped.pdf) | The same request with Arabic shaping switched off, for comparison |
+
+<p align="center">
+  <img src="docs/assets/spa-before-p1.png" alt="Page 1 of the same agreement without Arabic shaping: every Arabic value has disconnected letters in reverse order" width="49%">
+  <br>
+  <sub>Without shaping: the Arabic values are unreadable, while the template's own Arabic
+  labels, made with proper tools, are fine.</sub>
+</p>
+
+All names, ID numbers, the property and the terms are fictional. Regenerate them with
+`poetry run python scripts/demo_before_after.py`.
 
 ## Why not just ask ChatGPT or Claude?
 

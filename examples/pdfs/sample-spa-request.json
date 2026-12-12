@@ -1,0 +1,866 @@
+{
+  "customer_id": "00D000000000000EAA",
+  "template_id": "<template_id of sample-spa-template.pdf>",
+  "texts": [
+    {
+      "content": "SPA-2026-0412",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 112.0,
+        "y": 118.6,
+        "width": 138.0,
+        "height": 14.4
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 9,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Omar Haddad",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 212.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "عمر حداد",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 200.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "P4821937",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 266.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "P4821937",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 254.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Layla Nasser",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 320.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "ليلى ناصر",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 308.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "P7730125",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 374.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "P7730125",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 362.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Al Yasmin Tower",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 468.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "برج الياسمين",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 456.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Apartment 402, 4th floor",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 522.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "الشقة ٤٠٢، الطابق الرابع",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 510.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "1,280 sq ft (118.9 m²)",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 576.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "١٬٢٨٠ قدماً مربعاً",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 564.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "AED 2,450,000",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 670.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "٢٬٤٥٠٬٠٠٠ درهم",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 658.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Two million four hundred fifty thousand dirhams",
+      "language": "en",
+      "position": {
+        "page": 1,
+        "x": 50.0,
+        "y": 728.0,
+        "width": 240.0,
+        "height": 16.0
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 10,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "مليونان وأربعمائة وخمسون ألف درهم",
+      "language": "ar",
+      "position": {
+        "page": 1,
+        "x": 305.0,
+        "y": 712.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Deposit",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 54.0,
+        "y": 132.4,
+        "width": 167.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "12 Dec 2026",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 229.0,
+        "y": 132.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "245,000",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 349.0,
+        "y": 132.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "10%",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 469.0,
+        "y": 132.4,
+        "width": 72.3,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "Second instalment",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 54.0,
+        "y": 162.4,
+        "width": 167.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "12 Mar 2027",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 229.0,
+        "y": 162.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "490,000",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 349.0,
+        "y": 162.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "20%",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 469.0,
+        "y": 162.4,
+        "width": 72.3,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "Third instalment",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 54.0,
+        "y": 192.4,
+        "width": 167.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "12 Sep 2027",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 229.0,
+        "y": 192.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "490,000",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 349.0,
+        "y": 192.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "20%",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 469.0,
+        "y": 192.4,
+        "width": 72.3,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "On handover",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 54.0,
+        "y": 222.4,
+        "width": 167.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "30 Jun 2028",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 229.0,
+        "y": 222.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "1,225,000",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 349.0,
+        "y": 222.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "50%",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 469.0,
+        "y": 222.4,
+        "width": 72.3,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "Total",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 54.0,
+        "y": 252.4,
+        "width": 167.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "left"
+        }
+      }
+    },
+    {
+      "content": "2,450,000",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 349.0,
+        "y": 252.4,
+        "width": 112.0,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "100%",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 469.0,
+        "y": 252.4,
+        "width": 72.3,
+        "height": 17.6
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 11,
+        "color": "#111827",
+        "align": {
+          "y": "bottom",
+          "x": "right"
+        }
+      }
+    },
+    {
+      "content": "Omar Haddad",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 50.0,
+        "y": 552.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "عمر حداد",
+      "language": "ar",
+      "position": {
+        "page": 2,
+        "x": 50.0,
+        "y": 576.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "Layla Nasser",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 305.0,
+        "y": 552.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "ليلى ناصر",
+      "language": "ar",
+      "position": {
+        "page": 2,
+        "x": 305.0,
+        "y": 576.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "12 December 2026",
+      "language": "en",
+      "position": {
+        "page": 2,
+        "x": 50.0,
+        "y": 728.8,
+        "width": 240.0,
+        "height": 19.2
+      },
+      "style": {
+        "font_family": "Arial",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    },
+    {
+      "content": "١٢ ديسمبر ٢٠٢٦",
+      "language": "ar",
+      "position": {
+        "page": 2,
+        "x": 305.0,
+        "y": 716.8,
+        "width": 240.0,
+        "height": 31.2
+      },
+      "style": {
+        "font_family": "Amiri",
+        "font_size": 12,
+        "color": "#111827",
+        "align": {
+          "y": "bottom"
+        }
+      }
+    }
+  ],
+  "options": {
+    "strict_validation": true,
+    "callback_url": "https://example.com/spa-callback",
+    "opportunity_id": "006000000000000AAA"
+  }
+}

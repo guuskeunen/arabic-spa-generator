@@ -11,8 +11,10 @@ Versioning.
 
 - Product README with before/after visuals; the previous README is now
 `docs/API_REFERENCE.md`.
-- `scripts/demo_before_after.py`: renders a fictional bilingual agreement with
-and without Arabic shaping, for demos.
+- `scripts/demo_before_after.py`: builds a fictional two-page bilingual
+agreement and fills it with and without Arabic shaping.
+- Example PDFs in `examples/pdfs/`: template, request, filled and unshaped
+result.
 - `examples/requests.http` reads the API URL, key and customer from a local
 `examples/*.env` file instead of hardcoded values.
 - Multi-tenant isolation. Customer X cannot access generated data or templates
